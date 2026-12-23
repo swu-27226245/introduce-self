@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<!-- head：ページの設定を書くところ -->
+<head>
+  <meta charset="UTF-8"> <!-- 文字化けを防ぐ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- スマホでも見やすくする -->
+  <title>自己紹介</title> <!-- ブラウザのタブに出る名前 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap"> <!-- ドット文字を読み込む -->
+
+  <!-- style：色や大きさなど、見た目を書くところ -->
+  <style>
+    /* ページ全体 */
+    body {
+      margin: 0;
+      padding: 40px 16px;
+      /* 背景：紺色の上に、うすい線を24pxごとに引いて方眼にする */
+      background-color: #1d2b53;
+      background-image:
+        linear-gradient(#263766 2px, transparent 2px),
+        linear-gradient(90deg, #263766 2px, transparent 2px);
+      background-size: 24px 24px;
+      color: white;          /* 文字の色 */
+      font-family: "DotGothic16", sans-serif; /* 文字の種類 */
+      font-size: 18px;       /* 文字の大きさ */
+      line-height: 1.8;      /* 行の間のひろさ */
+    }
+
+    main {
+      max-width: 600px;      /* 横に広がりすぎないようにする */
+      margin: 0 auto;        /* 左右の真ん中に置く */
+    }
+
+    /* まど：class="window" の見た目 */
+    .window {
+      background: black;
+      border: 4px solid white;       /* 枠線：太さ、種類、色 */
+      border-radius: 8px;            /* 角を丸くする */
+      box-shadow: 8px 8px 0 #0c1430; /* 右下にかげをつける */
+      padding: 20px 24px;            /* 枠と文字のあいだ */
+      margin-bottom: 28px;           /* 次のまどとのあいだ */
+    }
+
+    p { margin: 0; }
+
+    /* 名前 */
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(44px, 13vw, 72px); /* 画面のはばに合わせて 44〜72px */
+      font-weight: normal;
+      line-height: 1.5;
+    }
+    rt { font-size: 18px; color: #ffec27; } /* ふりがな */
+
+    /* 見出し */
+    h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      font-weight: normal;
+      color: #ffec27;        /* 黄色 */
+    }
+
+    /* プロフィールの表 */
+    dl {
+      display: grid;                  /* 表のように並べる */
+      grid-template-columns: 7em 1fr; /* 左は7文字分、右は残り全部 */
+      margin: 0;
+    }
+    dt { color: #9fb4e8; }
+    dd { margin: 0; }
+
+    /* ゲージ */
+    .gauge {
+      display: grid;
+      grid-template-columns: 7em 1fr;
+      align-items: center;   /* たての真ん中をそろえる */
+    }
+    .bar {
+      height: 14px;
+      border: 2px solid white;
+    }
+    .fill { height: 100%; }  /* ゲージの中身。長さは下の width で変える */
+
+    /* 点滅する ▼ */
+    .next {
+      text-align: right;
+      line-height: 1;
+      animation: blink 1s steps(2, jump-none) infinite; /* 1秒ごとにくり返す */
+    }
+    @keyframes blink {
+      from { opacity: 1; }   /* 見える */
+      to   { opacity: 0; }   /* 消える */
+    }
+    /* 動きが苦手な人の画面では止める */
+    @media (prefers-reduced-motion: reduce) {
+      .next { animation: none; }
+    }
+  </style>
+</head>
+
+<!-- body：画面に見える中身を書くところ -->
+<body>
+  <main> <!-- main：ページの中心になる部分 -->
+
+    <!-- 名前のまど -->
+    <section class="window"> <!-- class：CSSで呼ぶための名前 -->
+      <p>はじめまして！</p>
+      <!-- ruby：ふりがなをつける。rt の中が読み仮名 -->
+      <h1><ruby>福田 楓<rt>ふくだ かえで</rt></ruby></h1>
+      <p>職業：大学生</p>
+
+      <!-- ゲージ：width の % を変えると長さが変わる -->
+      <div class="gauge">
+        <span>やる気</span>
+        <div class="bar"><div class="fill" style="width: 90%; background: #00e436;"></div></div>
+      </div>
+      <div class="gauge">
+        <span>きんちょう...</span>
+        <div class="bar"><div class="fill" style="width: 60%; background: #ff5c8a;"></div></div>
+      </div>
+    </section>
+
+    <!-- プロフィールのまど -->
+    <section class="window">
+      <h2>ステータス</h2> <!-- h2：中見出し -->
+      <dl> <!-- dl：項目と内容のリスト。dt が項目、dd が内容 -->
+        <dt>誕生日</dt><dd>7月16日</dd>
+        <dt>出身地</dt><dd>神奈川県</dd>
+        <dt>趣味</dt><dd>写真撮ること</dd>
+        <dt>好きなスポーツ</dt><dd>テニス🎾</dd>
+      </dl>
+    </section>
+
+    <!-- 自由に書くまど -->
+    <section class="window">
+      <h2>ぼうけんのもくてき</h2>
+      <p>サークルでゲームを作ってみたいです！</p>
+      <p>これからよろしくお願いします！！</p>
+      <p class="next" aria-hidden="true">▼</p>
+    </section>
+
+  </main>
+</body>
+
+</html>
